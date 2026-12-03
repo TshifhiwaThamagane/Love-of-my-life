@@ -149,6 +149,100 @@
     display: block;
   }
 
+  .memories-wrap{
+    margin-top: 28px;
+    animation: fadeUp 1.1s ease forwards 1.8s;
+  }
+
+  .quotes-wrap{
+    margin-top: 28px;
+    animation: fadeUp 1.1s ease forwards 2.1s;
+  }
+
+  .chips{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .chip{
+    border: none;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: var(--sky-pale);
+    color: var(--sky-deep);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .chip.active{
+    background: linear-gradient(135deg, var(--sky-mid), var(--sky-deep));
+    color: #fff;
+  }
+
+  .write-box{
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--sky-soft);
+    text-align: center;
+  }
+  .write-title{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--sky-deep);
+    margin-bottom: 12px;
+  }
+  .write-box textarea{
+    width: 100%;
+    border: 2px solid var(--sky-soft);
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--sky-pale);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  .write-box textarea:focus{ border-color: var(--sky-mid); }
+  .write-box .btn-secondary{ margin-top: 12px; }
+  .my-quotes{
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .my-quote{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--sky-pale);
+    border-radius: 14px;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .my-quote-del{
+    border: none;
+    background: transparent;
+    color: #98a9b3;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
   .cta{
     position: relative;
     border: none;
@@ -170,6 +264,12 @@
     box-shadow: 0 14px 30px rgba(47,102,144,0.45);
   }
   .cta:active{ transform: translateY(0) scale(0.98); }
+
+  .cta-alt{
+    background: #fff;
+    color: var(--sky-deep);
+    box-shadow: 0 10px 25px rgba(47,102,144,0.22);
+  }
 
   @keyframes pulse{
     0%, 100%{ box-shadow: 0 10px 25px rgba(47,102,144,0.35); }
@@ -355,6 +455,93 @@
     z-index: 1;
   }
 
+  /* ---------- MIMI'S MEMORIES PAGE (pink version of the main page) ---------- */
+  .memories-page{
+    --sky-deep: #b03a6a;
+    --sky-mid: #e98fb3;
+    --sky-soft: #fbd0e1;
+    --sky-pale: #fff0f6;
+    --ink: #4a1f33;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: linear-gradient(180deg, var(--sky-pale) 0%, var(--sky-soft) 100%);
+    color: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .memories-page.open{
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .memories-page .sub{ color: #8a4563; }
+  .memories-page footer{ color: #9a5a75; }
+  .memories-page .bubble{
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(251,208,225,0.45));
+  }
+  .memories-page .cta{
+    box-shadow: 0 10px 25px rgba(176,58,106,0.35);
+    animation: pulsePink 2.6s ease-in-out infinite;
+  }
+  .memories-page .home-video{
+    box-shadow: 0 20px 45px rgba(176,58,106,0.3);
+  }
+  .memories-page .cta-alt{
+    background: linear-gradient(135deg, var(--sky-mid), var(--sky-deep));
+    color: #fff;
+  }
+  @keyframes pulsePink{
+    0%, 100%{ box-shadow: 0 10px 25px rgba(176,58,106,0.35); }
+    50%{ box-shadow: 0 10px 34px rgba(176,58,106,0.55); }
+  }
+
+  .mem-buttons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    animation: fadeUp 1.1s ease forwards 1.5s;
+  }
+  .mem-buttons .cta{ min-width: 220px; }
+  .mem-buttons .cta.active{
+    background: linear-gradient(135deg, var(--sky-mid), var(--sky-deep));
+    color: #fff;
+  }
+  .mem-section{
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .mem-section.show{
+    display: flex;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .mem-grid{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    margin-top: 20px;
+  }
+  .mem-photo{ aspect-ratio: 4 / 5; }
+  .mem-wide{ aspect-ratio: 16 / 9; }
+  .mem-photo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   @media (max-width: 420px){
     .note-card{
       padding: 40px 24px 30px;
@@ -408,6 +595,14 @@
       <video src="1.MP4" controls autoplay loop muted playsinline preload="auto"></video>
     </div>
   </div>
+
+  <div class="memories-wrap">
+    <button class="cta" id="openMemories">Mimi's memories 📸</button>
+  </div>
+
+  <div class="quotes-wrap">
+    <button class="cta" id="openQuotes">Quotes 💬</button>
+  </div>
 </section>
 
 <footer>made with my whole heart, just for you my baby💙</footer>
@@ -438,6 +633,78 @@
   </div>
 </div>
 
+<div class="note-overlay" id="quotesOverlay">
+  <div class="note-card">
+    <div class="note-heart">💙</div>
+    <div class="note-label" id="quoteLabel">for you, Mimi</div>
+    <div class="note-text" id="quoteText"></div>
+
+    <div class="chips" id="quoteChips">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="encouraging">Encouraging</button>
+      <button class="chip" data-cat="inspiring">Inspiring</button>
+      <button class="chip" data-cat="comforting">Comforting</button>
+      <button class="chip" data-cat="rise">Back on your feet</button>
+      <button class="chip" data-cat="mine">My quotes ✍️</button>
+    </div>
+
+    <div class="note-actions">
+      <button class="btn-secondary" id="anotherQuote">another one</button>
+      <button class="btn-close" id="closeQuotes">close</button>
+    </div>
+
+    <div class="write-box">
+      <div class="write-title">You can write here too! ✍️</div>
+      <textarea id="myQuoteInput" rows="3" maxlength="200" placeholder="Write your own quote or thought here..."></textarea>
+      <button class="btn-secondary" id="saveMyQuote">Save 💙</button>
+      <div class="my-quotes" id="myQuotesList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="memories-page" id="memoriesPage">
+  <div class="bubbles" id="memBubbles"></div>
+
+  <section class="hero">
+    <div class="eyebrow">every moment, saved forever</div>
+    <h1>Mimi's Memories</h1>
+    <p class="sub">A little corner for all the pictures and videos that make my heart smile.</p>
+
+    <div class="heart-wrap">
+      <button class="cta" id="closeMemories">Back to home 💗</button>
+    </div>
+
+    <div class="mem-buttons">
+      <button class="cta cta-alt" id="showPictures">Pictures 📸</button>
+      <button class="cta cta-alt" id="showVideos">Videos 🎬</button>
+    </div>
+
+    <div class="mem-section" id="picturesSection">
+    <div class="mem-grid">
+      <div class="home-video mem-photo">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd1e3'/%3E%3Cstop offset='1' stop-color='%23f08fb5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cpath d='M200 310C110 245 130 160 200 205C270 160 290 245 200 310Z' fill='white' fill-opacity='.85'/%3E%3Ctext x='200' y='400' font-family='sans-serif' font-size='22' fill='white' text-anchor='middle'%3EDemo photo 1%3C/text%3E%3C/svg%3E" alt="Demo picture 1">
+      </div>
+      <div class="home-video mem-photo">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23ffe0ec'/%3E%3Cstop offset='1' stop-color='%23e86aa0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cpath d='M200 310C110 245 130 160 200 205C270 160 290 245 200 310Z' fill='white' fill-opacity='.85'/%3E%3Ctext x='200' y='400' font-family='sans-serif' font-size='22' fill='white' text-anchor='middle'%3EDemo photo 2%3C/text%3E%3C/svg%3E" alt="Demo picture 2">
+      </div>
+    </div>
+    </div>
+
+    <div class="mem-section" id="videosSection">
+    <div class="mem-grid">
+      <div class="home-video mem-wide">
+        <video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="home-video mem-wide">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer>made with love, for Mimi 💗</footer>
+</div>
+
 <script>
   // ---- Homepage video autoplay fallback ----
   const homeVideo = document.querySelector('.home-video video');
@@ -449,19 +716,21 @@
   }
 
   // ---- Ambient bubbles ----
-  const bubbleField = document.getElementById('bubbles');
-  const bubbleCount = 16;
-  for(let i=0; i<bubbleCount; i++){
-    const b = document.createElement('div');
-    b.className = 'bubble';
-    const size = 10 + Math.random()*40;
-    b.style.width = size + 'px';
-    b.style.height = size + 'px';
-    b.style.left = Math.random()*100 + 'vw';
-    b.style.animationDuration = (10 + Math.random()*14) + 's';
-    b.style.animationDelay = (Math.random()*14) + 's';
-    bubbleField.appendChild(b);
+  function makeBubbles(field, count){
+    for(let i=0; i<count; i++){
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 10 + Math.random()*40;
+      b.style.width = size + 'px';
+      b.style.height = size + 'px';
+      b.style.left = Math.random()*100 + 'vw';
+      b.style.animationDuration = (10 + Math.random()*14) + 's';
+      b.style.animationDelay = (Math.random()*14) + 's';
+      field.appendChild(b);
+    }
   }
+  makeBubbles(document.getElementById('bubbles'), 16);
+  makeBubbles(document.getElementById('memBubbles'), 14);
 
   // ---- Slideshow ----
   const slides = document.querySelectorAll('#slideshow img');
@@ -537,6 +806,226 @@
   });
 
   anotherBtn.addEventListener('click', showNote);
+
+  // ---- Quotes ----
+  const quoteBank = {
+    encouraging: [
+      "You are stronger than you think.",
+      "You've got this, and I've got you.",
+      "One small step is still a step forward.",
+      "Be proud of how far you've come.",
+      "Your best is always enough.",
+      "Keep going, baby. You're closer than you think.",
+      "Courage looks good on you.",
+      "Take it one day at a time.",
+      "You are doing better than you think.",
+      "Trust yourself. You know more than you realize.",
+      "Even slow progress is beautiful.",
+      "You're not behind. You're on your own path.",
+      "I believe in you, always.",
+      "Your effort matters."
+    ],
+    inspiring: [
+      "Believe in the woman you're becoming.",
+      "You were made for more than just surviving.",
+      "Every day is a fresh page. Write something beautiful.",
+      "Shine anyway, even on cloudy days.",
+      "Your dreams are valid. Keep chasing them.",
+      "Small progress is still progress.",
+      "Be the reason you smile tomorrow.",
+      "Dream big, start small.",
+      "Your story isn't over yet.",
+      "Grow through what you go through.",
+      "Bloom where you are.",
+      "You are your own kind of magic.",
+      "Stars can't shine without darkness.",
+      "Make today count."
+    ],
+    comforting: [
+      "It's okay to rest. You don't have to be strong all the time.",
+      "I'm right here, always.",
+      "You are not alone in this.",
+      "This heavy moment won't last forever.",
+      "Breathe. You're safe with me.",
+      "It's okay to cry. I'll hold you through it.",
+      "You're allowed to have a bad day.",
+      "Take your time. I'm not going anywhere.",
+      "Every feeling you have is valid.",
+      "Even on your worst day, you are loved.",
+      "Rest is not giving up.",
+      "You don't have to figure it all out today.",
+      "Let it out. I'm listening.",
+      "Be gentle with yourself.",
+      "You're doing the best you can, and that's enough.",
+      "Storms pass. You'll see the sun again.",
+      "Come here. Let me hug you through it.",
+      "You are safe. You are loved. You are enough.",
+      "Healing isn't a straight line.",
+      "Tomorrow is another chance."
+    ],
+    rise: [
+      "Fall seven times, rise eight.",
+      "A setback is just a setup for a comeback.",
+      "Wipe your tears. We're getting back up together.",
+      "Today is a brand new start.",
+      "Dust yourself off, baby. Your comeback starts now.",
+      "You've survived every hard day so far.",
+      "Rise, Mimi. The world needs you.",
+      "You've risen before. You'll rise again.",
+      "Start where you are.",
+      "Get up, even if it's slowly.",
+      "Hard days build strong women.",
+      "Your comeback is going to be beautiful.",
+      "One step, then another. That's all.",
+      "Breathe, reset, rise."
+    ]
+  };
+  const quoteNames = {
+    encouraging: 'encouraging',
+    inspiring: 'inspiring',
+    comforting: 'comforting',
+    rise: 'back on your feet',
+    mine: 'written by you'
+  };
+
+  const quotesOverlay = document.getElementById('quotesOverlay');
+  const quoteText = document.getElementById('quoteText');
+  const quoteLabel = document.getElementById('quoteLabel');
+  const quoteChips = document.querySelectorAll('#quoteChips .chip');
+  let quoteCat = 'all';
+  let lastQuote = '';
+
+  const MY_KEY = 'mimiQuotes';
+  function loadMine(){
+    try{
+      const raw = localStorage.getItem(MY_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function storeMine(arr){
+    try{ localStorage.setItem(MY_KEY, JSON.stringify(arr)); }catch(e){}
+  }
+  let myQuotes = loadMine();
+
+  function showQuote(){
+    const mine = myQuotes.map(t => ({ text: t, cat: 'mine' }));
+    let pool;
+    if(quoteCat === 'all'){
+      pool = Object.keys(quoteBank).flatMap(c => quoteBank[c].map(t => ({ text: t, cat: c }))).concat(mine);
+    } else if(quoteCat === 'mine'){
+      pool = mine.length ? mine : [{ text: 'Write your first quote below ✍️', cat: 'mine' }];
+    } else {
+      pool = quoteBank[quoteCat].map(t => ({ text: t, cat: quoteCat }));
+    }
+    let pick;
+    do{
+      pick = pool[Math.floor(Math.random() * pool.length)];
+    } while(pick.text === lastQuote && pool.length > 1);
+    lastQuote = pick.text;
+
+    quoteLabel.textContent = quoteNames[pick.cat];
+    quoteText.style.opacity = 0;
+    quoteText.textContent = pick.text;
+    requestAnimationFrame(() => {
+      quoteText.style.transition = 'opacity 0.5s ease';
+      quoteText.style.opacity = 1;
+    });
+  }
+
+  quoteChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      quoteChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      quoteCat = chip.dataset.cat;
+      showQuote();
+    });
+  });
+
+  const myInput = document.getElementById('myQuoteInput');
+  const myList = document.getElementById('myQuotesList');
+
+  function renderMine(){
+    myList.innerHTML = '';
+    myQuotes.forEach((text, i) => {
+      const row = document.createElement('div');
+      row.className = 'my-quote';
+      const span = document.createElement('span');
+      span.textContent = text;
+      const del = document.createElement('button');
+      del.className = 'my-quote-del';
+      del.setAttribute('aria-label', 'Delete this quote');
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        myQuotes.splice(i, 1);
+        storeMine(myQuotes);
+        renderMine();
+      });
+      row.appendChild(span);
+      row.appendChild(del);
+      myList.appendChild(row);
+    });
+  }
+  renderMine();
+
+  document.getElementById('saveMyQuote').addEventListener('click', () => {
+    const text = myInput.value.trim();
+    if(!text) return;
+    myQuotes.unshift(text);
+    storeMine(myQuotes);
+    renderMine();
+    myInput.value = '';
+    quoteLabel.textContent = quoteNames.mine;
+    quoteText.textContent = text;
+    quoteText.style.opacity = 1;
+    lastQuote = text;
+  });
+
+  document.getElementById('openQuotes').addEventListener('click', () => {
+    showQuote();
+    quotesOverlay.classList.add('open');
+  });
+  document.getElementById('anotherQuote').addEventListener('click', showQuote);
+  document.getElementById('closeQuotes').addEventListener('click', () => {
+    quotesOverlay.classList.remove('open');
+  });
+  quotesOverlay.addEventListener('click', (e) => {
+    if(e.target === quotesOverlay) quotesOverlay.classList.remove('open');
+  });
+
+  // ---- Mimi's memories page ----
+  const memoriesPage = document.getElementById('memoriesPage');
+  document.getElementById('openMemories').addEventListener('click', () => {
+    memoriesPage.scrollTop = 0;
+    memoriesPage.classList.add('open');
+  });
+
+  const memSections = {
+    pictures: { btn: document.getElementById('showPictures'), box: document.getElementById('picturesSection') },
+    videos:   { btn: document.getElementById('showVideos'),   box: document.getElementById('videosSection') }
+  };
+
+  function showMemSection(which){
+    Object.keys(memSections).forEach(key => {
+      const on = key === which;
+      memSections[key].box.classList.toggle('show', on);
+      memSections[key].btn.classList.toggle('active', on);
+    });
+    memoriesPage.querySelectorAll('video').forEach(v => v.pause());
+    memSections[which].box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  memSections.pictures.btn.addEventListener('click', () => showMemSection('pictures'));
+  memSections.videos.btn.addEventListener('click', () => showMemSection('videos'));
+
+  document.getElementById('closeMemories').addEventListener('click', () => {
+    memoriesPage.classList.remove('open');
+    memoriesPage.querySelectorAll('video').forEach(v => v.pause());
+    Object.keys(memSections).forEach(key => {
+      memSections[key].box.classList.remove('show');
+      memSections[key].btn.classList.remove('active');
+    });
+  });
 
   closeBtn.addEventListener('click', () => {
     overlay.classList.remove('open');
